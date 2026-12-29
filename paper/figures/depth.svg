@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 366" width="700" height="366" role="img" aria-labelledby="title desc">
+<title id="title">Distribution drift and functional quality by depth</title><desc id="desc">D1 and Zero@C at 32, 40 and 48 layers. KL uses fixed-prefix Replay. Pass counts use free generation. D1 crosses the KL limit at 48 layers.</desc>
+<rect x="0.000" y="0.000" width="700.000" height="366.000" fill="#FFFFFF"/>
+<text x="91.798" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">(a) Mean forward KL (nats)</text>
+<text x="160.815" y="43.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Lower is better</text>
+<path d="M146.815 30.800L146.815 44.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M146.815 45.200L142.315 40.100" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M146.815 45.200L151.315 40.100" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M65.000 272.000L333.000 272.000" stroke="#575B5F" stroke-width="1"/>
+<text x="14.968" y="277.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.000</text>
+<path d="M65.000 232.000L333.000 232.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="14.968" y="237.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.025</text>
+<path d="M65.000 192.000L333.000 192.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="14.968" y="197.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.050</text>
+<path d="M65.000 152.000L333.000 152.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="14.968" y="157.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.075</text>
+<path d="M65.000 112.000L333.000 112.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="14.968" y="117.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.100</text>
+<path d="M65.000 72.000L333.000 72.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="14.968" y="77.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.125</text>
+<path d="M65.000 64.000L65.000 272.000" stroke="#575B5F" stroke-width="1"/>
+<path d="M65.000 192.000L333.000 192.000" stroke="#111111" stroke-width="1.6" stroke-dasharray="2 4"/>
+<path d="M92.000 272.000L92.000 277.000" stroke="#575B5F" stroke-width="1"/>
+<text x="83.104" y="296.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">32</text>
+<path d="M199.000 272.000L199.000 277.000" stroke="#575B5F" stroke-width="1"/>
+<text x="190.104" y="296.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">40</text>
+<path d="M306.000 272.000L306.000 277.000" stroke="#575B5F" stroke-width="1"/>
+<text x="297.104" y="296.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">48</text>
+<text x="149.403" y="323.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Target layers</text>
+<path d="M92.000 205.151L199.000 232.506" stroke="#0072B2" stroke-width="2.6"/>
+<path d="M199.000 232.506L306.000 171.951" stroke="#0072B2" stroke-width="2.6"/>
+<rect x="86.700" y="199.851" width="10.600" height="10.600" fill="#0072B2"/>
+<rect x="193.700" y="227.206" width="10.600" height="10.600" fill="#0072B2"/>
+<rect x="300.700" y="166.651" width="10.600" height="10.600" fill="#0072B2"/>
+<path d="M72.000 350.000L106.000 350.000" stroke="#0072B2" stroke-width="2.6"/>
+<rect x="83.700" y="344.700" width="10.600" height="10.600" fill="#0072B2"/>
+<text x="113.000" y="355.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">D1</text>
+<path d="M92.000 171.805L199.000 152.613" stroke="#C45200" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M199.000 152.613L306.000 90.786" stroke="#C45200" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M92.000 165.180L98.625 171.805L92.000 178.430L85.375 171.805Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<path d="M199.000 145.988L205.625 152.613L199.000 159.238L192.375 152.613Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<path d="M306.000 84.161L312.625 90.786L306.000 97.411L299.375 90.786Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<path d="M157.000 350.000L191.000 350.000" stroke="#C45200" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M174.000 343.375L180.625 350.000L174.000 356.625L167.375 350.000Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<text x="198.000" y="355.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Zero@C-Replay</text>
+<text x="423.853" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">(b) Passed code tasks (of 36)</text>
+<text x="501.150" y="43.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Higher is better</text>
+<path d="M487.150 44.800L487.150 30.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M487.150 30.400L491.650 35.500" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M487.150 30.400L482.650 35.500" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M407.000 272.000L675.000 272.000" stroke="#575B5F" stroke-width="1"/>
+<text x="379.208" y="277.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">30</text>
+<path d="M407.000 208.000L675.000 208.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="379.208" y="213.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">32</text>
+<path d="M407.000 144.000L675.000 144.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="379.208" y="149.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">34</text>
+<path d="M407.000 80.000L675.000 80.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="379.208" y="85.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">36</text>
+<path d="M407.000 64.000L407.000 272.000" stroke="#575B5F" stroke-width="1"/>
+<path d="M434.000 272.000L434.000 277.000" stroke="#575B5F" stroke-width="1"/>
+<text x="425.104" y="296.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">32</text>
+<path d="M541.000 272.000L541.000 277.000" stroke="#575B5F" stroke-width="1"/>
+<text x="532.104" y="296.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">40</text>
+<path d="M648.000 272.000L648.000 277.000" stroke="#575B5F" stroke-width="1"/>
+<text x="639.104" y="296.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">48</text>
+<text x="491.403" y="323.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Target layers</text>
+<path d="M434.000 80.000L541.000 80.000" stroke="#0072B2" stroke-width="2.6"/>
+<path d="M541.000 80.000L648.000 80.000" stroke="#0072B2" stroke-width="2.6"/>
+<rect x="428.700" y="74.700" width="10.600" height="10.600" fill="#0072B2"/>
+<rect x="535.700" y="74.700" width="10.600" height="10.600" fill="#0072B2"/>
+<rect x="642.700" y="74.700" width="10.600" height="10.600" fill="#0072B2"/>
+<path d="M414.000 350.000L448.000 350.000" stroke="#0072B2" stroke-width="2.6"/>
+<rect x="425.700" y="344.700" width="10.600" height="10.600" fill="#0072B2"/>
+<text x="455.000" y="355.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">D1</text>
+<path d="M434.000 144.000L541.000 112.000" stroke="#C45200" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M541.000 112.000L648.000 208.000" stroke="#C45200" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M434.000 137.375L440.625 144.000L434.000 150.625L427.375 144.000Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<path d="M541.000 105.375L547.625 112.000L541.000 118.625L534.375 112.000Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<path d="M648.000 201.375L654.625 208.000L648.000 214.625L641.375 208.000Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<path d="M499.000 350.000L533.000 350.000" stroke="#C45200" stroke-width="2.6" stroke-dasharray="8 5"/>
+<path d="M516.000 343.375L522.625 350.000L516.000 356.625L509.375 350.000Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<text x="540.000" y="355.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Zero@C-Free</text>
+</svg>

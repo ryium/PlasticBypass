@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 252" width="700" height="252" role="img" aria-labelledby="title desc">
+<title id="title">Throughput at equal memory</title><desc id="desc">D1 versus each control in six paired blocks. The bars show 95% intervals. Short ticks underneath each estimate show individual block gains.</desc>
+<rect x="0.000" y="0.000" width="700.000" height="252.000" fill="#FFFFFF"/>
+<text x="6.000" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Control</text>
+<text x="165.183" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">D1 throughput gain (%)</text>
+<text x="367.118" y="22.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Higher is better</text>
+<path d="M475.817 16.800L489.817 16.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M490.217 16.800L485.118 12.300" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M490.217 16.800L485.118 21.300" stroke="#575B5F" stroke-width="1.5"/>
+<text x="578.418" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Gain [95% CI]</text>
+<path d="M148.000 37.000L148.000 210.000" stroke="#575B5F" stroke-width="1"/>
+<text x="143.552" y="231.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0</text>
+<path d="M220.000 37.000L220.000 210.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="215.552" y="231.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">2</text>
+<path d="M292.000 37.000L292.000 210.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="287.552" y="231.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">4</text>
+<path d="M364.000 37.000L364.000 210.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="359.552" y="231.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">6</text>
+<path d="M436.000 37.000L436.000 210.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="431.552" y="231.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">8</text>
+<path d="M508.000 37.000L508.000 210.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="499.104" y="231.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">10</text>
+<path d="M148.000 210.000L508.000 210.000" stroke="#575B5F" stroke-width="1"/>
+<text x="6.000" y="64.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">SSD Oracle</text>
+<path d="M413.480 66.000L413.480 74.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M423.459 66.000L423.459 74.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M445.644 66.000L445.644 74.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M447.123 76.000L447.123 84.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M464.877 66.000L464.877 74.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M466.789 76.000L466.789 84.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M420.957 55.000L466.200 55.000" stroke="#0072B2" stroke-width="2.8"/>
+<path d="M420.957 49.000L420.957 61.000" stroke="#0072B2" stroke-width="2"/>
+<path d="M466.200 49.000L466.200 61.000" stroke="#0072B2" stroke-width="2"/>
+<rect x="438.212" y="49.700" width="10.600" height="10.600" fill="#0072B2"/>
+<text x="555.196" y="64.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">+8.21 [7.58, 8.84]</text>
+<text x="6.000" y="121.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Static cache</text>
+<path d="M264.104 123.000L264.104 131.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M279.014 123.000L279.014 131.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M292.732 123.000L292.732 131.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M295.864 123.000L295.864 131.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M311.231 123.000L311.231 131.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M320.743 123.000L320.743 131.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M272.267 112.000L315.659 112.000" stroke="#0072B2" stroke-width="2.8"/>
+<path d="M272.267 106.000L272.267 118.000" stroke="#0072B2" stroke-width="2"/>
+<path d="M315.659 106.000L315.659 118.000" stroke="#0072B2" stroke-width="2"/>
+<rect x="288.601" y="106.700" width="10.600" height="10.600" fill="#0072B2"/>
+<text x="555.196" y="121.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">+4.05 [3.45, 4.66]</text>
+<text x="6.000" y="178.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Dynamic LFU</text>
+<path d="M275.426 180.000L275.426 188.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M285.226 180.000L285.226 188.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M294.593 180.000L294.593 188.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M303.611 180.000L303.611 188.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M318.368 180.000L318.368 188.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M329.386 180.000L329.386 188.000" stroke="#575B5F" stroke-width="2"/>
+<path d="M279.834 169.000L322.399 169.000" stroke="#0072B2" stroke-width="2.8"/>
+<path d="M279.834 163.000L279.834 175.000" stroke="#0072B2" stroke-width="2"/>
+<path d="M322.399 163.000L322.399 175.000" stroke="#0072B2" stroke-width="2"/>
+<rect x="295.756" y="163.700" width="10.600" height="10.600" fill="#0072B2"/>
+<text x="555.196" y="178.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">+4.25 [3.66, 4.84]</text>
+</svg>

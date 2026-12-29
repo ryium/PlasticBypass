@@ -1,0 +1,292 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{url}
+\usepackage[hidelinks,pdfstartview={}]{hyperref}
+\input{identity}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={\PaperAuthor}}
+\definecolor{deep}{HTML}{111111}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+% Table captions sit above the data. Figure captions keep their normal spacing.
+\AddToHook{env/table/begin}{%
+  \setlength{\belowcaptionskip}{\abovecaptionskip}%
+  \setlength{\abovecaptionskip}{\smallskipamount}%
+}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+
+\newcommand{\Es}{E_{\mathrm{stream}}}
+\newcommand{\TailRatio}{A_{\mathrm{tail}}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\note}[1]{\par\smallskip\noindent{\small\textcolor{deep}{#1}}\par}
+\title{\parbox{.82\linewidth}{\centering\sffamily\bfseries\color{deep}\PaperTitle}}
+\author{\PaperAuthor\PaperDetails}
+\date{Research preprint \quad \PaperYear}
+\begin{document}
+\maketitle
+\begin{abstract}
+Running a mixture-of-experts language model with weights on an SSD can require several gigabytes of reads per token. PlasticBypass learns to predict the weighted sum of the selected experts' outputs during decoding. When the gate accepts a prediction, the layer skips both the reads and the expert computations. On a 12\,GB GPU, we allocated 181.78\,MiB to predictors in 32 layers of a quantized Qwen3-235B model. With the same memory budget, PlasticBypass increased code generation throughput by 4.05\% over a static expert cache and 4.25\% over a dynamic frequency-based cache (six paired blocks, one-sided Holm-adjusted \(p=0.046875\) for both). In separate single runs on 64 HumanEval+ and 32 GSM8K problems, throughput rose 46.01\% and 37.63\% over full expert execution on the same quantized model. Pass counts changed by -1 and +1, respectively. Both streams were slower over their first 100 decode steps. In a follow-up test, PlasticBypass solved one more problem than a control that returned zero at matched positions. At 48 layers the predictor passed every short code task but exceeded the prespecified divergence limit. The evidence for faster decoding in long sessions is stronger than the evidence for a task accuracy advantage over zero substitution.
+\end{abstract}
+
+\section{The question posed by a small cache}
+Sparsely gated models reduce the number of weights used in each forward pass \cite{shazeer,mixtral}. In our single-sequence setup, 78 of 94 layers store their experts on SSD. Reading eight selected experts per layer requires 4.32\,GB per decode step. Even a 181.78\,MiB cache with perfect knowledge of the next routing decision would leave most of these reads intact.
+
+We ask three questions. Does spending the same space on an approximate output map improve measured throughput relative to retaining whole experts? Does the map preserve useful behavior beyond what its selection rule alone could explain? When does a larger substitution region become unreliable? We use a short repeated timing experiment for the first question, two public task streams for transfer, and fixed-mask controls for attribution. The evidence comes from one workstation. A success on one stream does not imply a bound on future output error.
+
+\paragraph{Relation to earlier work.}
+Expert offloading and storage-aware inference exploit locality and the layout of weight blocks \cite{offload,flash}. Our comparisons hold the current-layer read mechanism fixed. The use of rapidly updated associative state follows fast-weight models \cite{ba,schlag}. We use a signed sketch of outer-product features \cite{pham} and a recursive least-squares-style correction \cite{haykin}. These ingredients have independent histories. The contribution examined here is their use to bypass the \emph{aggregate} routed expert computation at decode time, together with memory-matched and mask-matched tests. The study concerns the specified cache policies and model configurations.
+
+\section{Algorithm}
+At each decode step, a targeted layer either returns its prediction or reads the selected experts to compute their weighted output. Only the second path supplies a training target.
+
+\begin{center}
+\begin{minipage}{.98\linewidth}
+\centering
+\includegraphics[width=\linewidth]{figures/mechanism.pdf}
+\par\smallskip
+\raggedright\small
+\textbf{PlasticBypass in one targeted layer.} Solid arrows carry the current computation. Dashed arrows update the state for future steps. The upper path skips the SSD read and applies directional decay to \(P\) alone. On the lower path the eight selected experts supply the output and the target for updating \(W\). Both paths feed the same residual addition.
+\end{minipage}
+\end{center}
+
+\subsection{Keys and the decision rule}
+Layer indices start at zero. In a targeted layer let \(x\in\mathbb{R}^{d}\) be the normalized MoE input, \(r\in\mathbb{R}^{128}\) the sparse vector of routing coefficients for the selected SSD experts, and \(y\) the weighted sum of their outputs. For the 235B model \(d=4096\) and all eight selected experts in these layers are SSD-backed. Write \(N(a)=a/(\norm{a}+\epsilon)\), \(\epsilon=10^{-8}\), \(m=\norm{r}\), and \(p=N(r)\). With two fixed signed CountSketch maps \(S_x,S_r\) into 208 coordinates and circular convolution \(\circledast\), define
+\begin{equation}
+ z=S_x(N(x))\circledast S_r(p),\qquad
+ \phi=\begin{bmatrix}p/2\\ \sqrt{3}\,N(z)/2\end{bmatrix}\in\mathbb{R}^{336}.
+\end{equation}
+This approximates interactions between router choice and hidden state. The sketches can collide. An unseen input can have high confidence.
+
+Each targeted layer starts with \(W=0\) of shape \(d\times D\) and \(P=\gamma^{-1}I_D\), where \(D=336\) and \(\gamma=0.5\). Both use FP32. At each eligible decode position compute
+\begin{equation}
+ u=P\phi,\qquad s=\mathrm{clip}(1-\gamma\phi^\top u,0,1),\qquad
+ \hat y=mW\phi .
+\end{equation}
+For \(s\geq 0.70\), substitute \(\hat y\) and issue no expert read for that layer. Otherwise compute the weighted output of the selected experts. We call this exact computation on the quantized weights the teacher. Attention, residual connections and all untargeted layers remain active. The next layer receives the resulting state, including any accumulated error. There is no learning in prefill. An empty SSD selection is ineligible.
+
+\subsection{Updates on the two paths}
+On a teacher call with \(m\geq10^{-6}\), let \(\alpha=0.0002\). Compute
+\begin{align}
+ P_d&=(1-\alpha)P+\alpha\gamma^{-1}I,\qquad u_d=P_d\phi,\qquad
+ k=u_d/(1+\phi^\top u_d),\\
+ W'&=W+\frac{y-\hat y}{m+\epsilon}k^\top,\qquad
+ P'=\mathrm{sym}(P_d-ku_d^\top).
+\end{align}
+Here \(\mathrm{sym}(H)=(H+H^\top)/2\). This is a damped inverse-state update. Its interpolation toward a prior differs from a scalar forgetting factor on an accumulated covariance.
+
+On a bypass, \(W\) is unchanged. For directional decay (D1), define \(v=\gamma^{-1}\phi-u\) and \(b=\phi^\top v\). \mbox{If \(b>10^{-6}\), set}
+\begin{equation}
+ P'=P+\beta\,vv^\top/b,\qquad \beta=0.01.
+ \label{eq:direction}
+\end{equation}
+Otherwise retain \(P\). This rule weakens confidence along directions related to the current query without using the prediction as a training label.
+
+\paragraph{What this update guarantees.}
+Let \(M=\gamma^{-1}I-P\succeq0\). For \(b>10^{-6}\), \(v=M\phi\) and
+\((a^\top v)^2\leq (a^\top Ma)b\) for every vector \(a\). Hence
+\(0\preceq P'-P\preceq\beta M\) in exact arithmetic. The trace increase is at most \(\beta\gamma^{-1}\), and directions orthogonal to \(v\) do not change in this step. For a unit query and an update under Eq.~\eqref{eq:direction}, \(q'=(1-\beta)q+\beta\gamma^{-1}\) with \(q=\phi^\top P\phi\). This identity describes the same query before and after the update. It does not predict the score for a different query or guarantee task correctness.
+
+\subsection{A restricted bound for exact weight reuse}
+At batch size one, a particular layer--expert record is used at most once per step. Restrict an exact cache to whole records, a capacity \(B\), and no other reusable staging area. Only records already resident at the start of the step can save their first SSD read. Admissions made after a miss cannot save that miss. Our records occupy \(b_1=6832128\) or \(b_2=7667712\) bytes each. An upper bound on the number of bytes saved per step is
+\begin{equation}
+ \max_{i,j\in\mathbb{Z}_{\geq0}}\{i b_1+j b_2\mid i b_1+j b_2\leq B\}.
+\end{equation}
+At \(B=190611456\) bytes, the bound is 190316544 out of 4323409920 bytes, or 4.4020\% of baseline requests. It ignores cache metadata, which favors the bound. This is a byte bound for this layout. Batching, partial records, different packing, extra memory and execution time require separate analyses.
+
+\section{Measurement protocol}
+\paragraph{System.}
+We used Qwen3-235B-A22B-Instruct-2507 \cite{qwen,model235}, the Unsloth UD-Q2\_K\_XL GGUF variant \cite{unsloth,gguf}, an RTX 4070 Ti with 12\,GB VRAM, 32\,GB host memory and a WD\_BLACK SN770 SSD. In each of layers 0--7 and 86--93 the first 26 experts reside on device and the remaining 102 in pinned host memory. Layers 8--85 use SSD records aligned to 4,096 bytes. Windows unbuffered, overlapped I/O submits up to 8 reads after the current layer routes \cite{buffering,perf}. No speculative read, draft decoding, grammar gate or cross-session warm state is used.
+
+\newpage
+\paragraph{Measurement boundary.}
+The Oracle uses every selected expert from the same compressed weights. The main comparison reserves 181.78\,MiB in every arm, including unused space in the Oracle. For \(L\) target layers the state occupies \(4LD(d+D)\) bytes. Total GPU memory also includes model weights and runtime buffers. We use greedy decoding with context 2048 and an output cap of 512. Each question gets an independent prompt KV state. We preserve the online state within one stream and reset it at domain boundaries between code and natural language and between public datasets. Initial prediction comes from shared prefill. Throughput is the sum of timed forward steps divided by the sum of decoder wall seconds, including stop prediction when decoded. We exclude prefill, prompt restoration, load, grading, independent audits and paused time. Total decode time can move differently from throughput if the solution length changes.
+
+\paragraph{Controls.}
+Static placement chooses among 9984 records to maximize the bytes that would have been saved on 18 separate calibration tasks (592 steps). It preloads 27 records before timing. The least-frequently-used (LFU) cache starts empty, counts routed requests and protects the current selections from eviction. Its timing includes transfers and compaction. We reserve 128\,KiB for cache bookkeeping inside the budget. Both cache implementations matched the Oracle trajectory digest over 5878 steps each, including the recorded routing and output checks. Static placement and LFU can use all 78 SSD layers. D1 targets layers 31--62.
+
+Zero-Drop recomputes the gate on its own trajectory and returns zero for the selected MoE output. Zero@C-Free instead reuses the D1 layer mask up to the shorter generated length and then runs all experts for any excess positions. It generates its own prefix. Zero@C-Replay enforces both the D1 prefix and mask in an independent trajectory. We use Free for pass counts and Replay for paired distribution diagnostics. Both Free and Replay require the recorded mask. They cannot establish the speed of a standalone gate.
+
+\paragraph{Audits.}
+On the same prefix we compute forward \(\mathrm{KL}(p_{\rm Oracle}\Vert p_{\rm arm})\) in nats and top-1 agreement over decision positions, including the common initial prediction. At bypass positions the local teacher receives the arm's actual layer input. We report
+\begin{equation}
+ R=\frac{\norm{\hat y-y}}{\norm{y}+\epsilon},\qquad
+ \Es=\frac{\norm{\hat y-y}}{\norm{h_{\rm pre}}+\epsilon},
+\end{equation}
+where \(h_{\rm pre}\) is the residual stream immediately before MoE addition. For Replay the applied vector is zero. Let \(D_i\) be the mean relative Euclidean distance from the Oracle hidden state after layer \(i\), over all audited decode steps. For last targeted layer \(j\), we report \(\TailRatio=D_{93}/D_j\) and \(A_{16}=D_{j+16}/D_j\). These are ratios of means. Zero denominators remain undefined. A ratio below one describes contraction and places no upper bound on the absolute final error.
+
+\section{Experiments and results}
+We organize the evidence by question. The first four phases use the same quantized 235B system. The final phase revisits earlier measurements across three models. The artifact appendix maps each phase to its original protocol and data files.
+
+\clearpage
+\subsection*{Phase 1\quad Throughput at equal memory}
+\addcontentsline{toc}{subsection}{Throughput at equal memory}
+The common code stream has 18 Python repairs and six tasks each in TypeScript, SQL and JSON. The natural-language stream comprises eight fact questions and four descriptive tasks. In the uninterrupted code stream D1 saved 21.73\% of requested bytes per step. Static placement saved 3.63\% and LFU 3.61\%. All three passed 36/36 code tasks. Independent Zero-Drop passed 35, and Free passed 34. D1 reduced mean code KL by 39.24\% relative to Replay. The registered joint target of three more passes and a halving of KL was missed.
+
+The timing experiment used three disjoint sets of 12 tasks twice each. Within a block, four methods ran in a fixed permutation followed by its reverse, resetting state on each run. We pool steps and time for both runs of each method and divide total time and total bytes by two for per-run summaries. The 576 turns yield 6 paired log ratios per contrast. We exponentiate their mean and report percent change. Intervals use a two-sided 95\% \(t\) approximation with five degrees of freedom on the log scale. For a prespecified improvement direction, we enumerate all \(2^6\) sign assignments including ties. We apply Holm correction \cite{holm} to the three controls within each endpoint. The primary endpoint is throughput.
+
+\begin{table}[htbp]
+\centering\small
+\caption{D1 versus each control in the crossover. All changes are percentages. MB/step and total GB use device counters. The interval and adjusted \(p\) refer to throughput.}
+\label{tab:blocks}
+\begin{tabular}{lrrrrrr}
+\toprule
+Control & Rate & 95\% interval & Time & MB/step & GB & \(p_{\rm adj}\)\\
+\midrule
+Oracle & +8.21 & [+7.58, +8.84] & -9.54 & -9.33 & -11.25 & 0.046875 \\
+Static & +4.05 & [+3.45, +4.66] & -5.92 & -5.92 & -7.91 & 0.046875 \\
+LFU & +4.25 & [+3.66, +4.84] & -6.10 & -6.02 & -8.00 & 0.046875 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.91\linewidth]{figures/controls.pdf}
+\caption{Decode throughput at equal memory. Small marks show the six paired blocks per control. Squares denote gains computed from geometric mean rate ratios. Whiskers show two-sided 95\% Student \(t\) intervals computed on log ratios and transformed back to percentages. Three distinct task sets were each timed twice.}
+\label{fig:control}
+\end{figure}
+
+The one-sided test assumes sign symmetry under the null. Order symmetry reduces exposure to drift but does not establish that assumption. All six blocks favored D1 in each comparison (Figure~\ref{fig:control}). All three throughput tests attained the minimum unadjusted \(p=0.015625\). Removing the interrupted second block for sensitivity gives +3.96\% against Static and +4.16\% against LFU. Five blocks cannot attain an adjusted \(p<0.05\) for this three-way family when all raw probabilities tie at their minimum. We retain all six blocks in Table~\ref{tab:blocks}. The test concerns positive gain, not a guaranteed minimum percentage.
+
+\clearpage
+\subsection*{Phase 2\quad First visits to public tasks}
+\addcontentsline{toc}{subsection}{First visits to public tasks}
+We order official task IDs, or zero-based main/test row indices, by SHA-256 of the UTF-8 string \texttt{110235:} followed by the ID, breaking ties lexicographically. We take the first 64 HumanEval+ problems \cite{chen,evalplus} and first 32 GSM8K problems \cite{cobbe}. Each arm begins empty and sees each question once. This measures first visits in the session. Training-set exposure is unknown. We score one greedy solution per problem. EvalPlus v0.3.1 sanitizes each code answer once before sandboxed base and extra tests. Math uses exact normalized numeric matching and no calculator. Caps and invalid outputs count against the denominator.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Single public streams. Read savings are device MB per step relative to Oracle. Free uses the D1 mask without paying to generate it.}
+\label{tab:public}
+\begin{tabular}{llrrrrr}
+\toprule
+Task & Arm & Pass & Steps & tok/s & Seconds & Saved (\%)\\\midrule
+HumanEval+ & Oracle & 57/64 & 12163 & 0.8022 & 15162.4 & -- \\
+HumanEval+ & D1 & 56/64 & 11344 & 1.1713 & 9685.3 & 35.00 \\
+HumanEval+ & Free & 55/64 & 9687 & 1.1410 & 8489.8 & 31.57 \\
+GSM8K & Oracle & 29/32 & 4612 & 0.7997 & 5766.9 & -- \\
+GSM8K & D1 & 30/32 & 3724 & 1.1007 & 3383.4 & 30.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On HumanEval+ the base tests gave 59, 59 and 57 passes for Oracle, D1 and Free. With extra tests D1 gained 1 and lost 2 relative to Oracle. On GSM8K D1 gained 2 and lost 1. These small paired samples do not certify accuracy equivalence. Repeated timing inference does not transfer from Table~\ref{tab:blocks} to these streams.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\linewidth]{figures/sessions.pdf}
+\caption{D1 throughput relative to the quantized Oracle. Both streams started slower under D1. Each method contributes its own steps after the first 100. Whole-stream changes use total steps divided by total decode time. Each method ran once per dataset.}
+\label{fig:time}
+\end{figure}
+
+Figure~\ref{fig:time} separates startup from later performance. D1 substituted 85.86\% of targeted positions in coding and 74.99\% in math. Free finished the coding stream earlier than D1 despite its lower throughput because it generated fewer steps. D1's code gain over Free was 1 task. In eight code audits \( \Es \) fell from 22.28\% to 9.68\%, and mean KL fell 47.78\%. The amendment required a gain of at least four passes or a one-sided paired improvement on Oracle-passed items, together with a halving of KL and stream error below 10\%. The conditional one-sided probability was \(p=0.75\). The joint target was missed.
+
+In the short internal natural-language stream the hit rate was 6.42\% and \(\TailRatio=1.0194\). For the six later GSM8K audits, mean drift fell from 48.94\% at layer 62 to 40.64\% at layer 78 and 34.33\% at layer 93. All 6 contracted, with pooled \(\TailRatio=0.7015\) and \(A_{16}=0.8303\). Across all eight math audits the mean KL was 0.15336 and \(\Es=12.41\%\). Contraction can coexist with substantial distribution shift. The contrast between short and long streams does not isolate language from session length.
+
+\clearpage
+\subsection*{Phase 3\quad Decay, accuracy and throughput}
+\addcontentsline{toc}{subsection}{Decay, accuracy and throughput}
+The no-decay control leaves \(P\) unchanged on each bypass. The isotropic controls use \(P'=(1-a)P+2aI\) with the indicated \(a\). All teacher updates remain identical. We reuse D1 from the common stream after checking the matched subset. The code audits use the first and last tasks of each language group, eight in total. These differ from the full common-stream audit.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Fixed 32-layer ablation. Hits and stream error are percentages. Pass counts use all 36 code tasks. KL and error use the audit subset.}
+\label{tab:decay}
+\begin{tabular}{lrrrrrr}
+\toprule
+Bypass update & Pass & Hits & KL & \(\Es\) & tok/s & Seconds\\\midrule
+D1 & 36 & 53.32 & 0.04178 & 7.83 & 0.9809 & 1106.1 \\
+No decay & 36 & 60.73 & 0.06813 & 8.19 & 1.0144 & 1127.7 \\
+Isotropic 0.005 & 36 & 27.99 & 0.00996 & 6.50 & 0.8737 & 1322.0 \\
+Isotropic 0.0005 & 35 & 52.97 & 0.03177 & 7.56 & 0.9756 & 1142.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On 3649 matched accepted D1 positions we also applied one counterfactual step to the same state. The mean trace increase was 0.015866 for D1, 1.193711 for the stronger isotropic rule and 0.119371 for the weaker one. A directional update disturbs less total confidence in this comparison. The alternatives do not match cumulative decay strength. No decay gave the highest throughput and stronger isotropic decay the lowest KL (Figure~\ref{fig:decay}). D1 did not dominate. A lower total time for D1 than for No decay also reflects differences in generated length.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.91\linewidth]{figures/decay.pdf}
+\caption{Decay at a fixed depth of 32 layers. Moving right increases decode throughput. Moving up increases divergence from the Oracle. Each point pairs one code stream with its matched audit. The two isotropic coefficients give different trade-offs.}
+\label{fig:decay}
+\end{figure}
+
+\clearpage
+\subsection*{Phase 4\quad How many layers can use predictions?}
+\addcontentsline{toc}{subsection}{How many layers can use predictions?}
+Figure~\ref{fig:depth} separates the divergence and functional tests. The 40-layer test covers layers 27--66. Expansion to layers 23--70 required at least 35/36 code passes and 7/8 factual answers, zero termination anomalies, audited code KL at most 0.050 and top-1 agreement at least 95\%. The other four descriptive tasks remain recorded. D1 met the gate at 40 layers. Both expanded configurations scored 36/36 in code and 8/8 in factual QA. At 48 layers KL reached 0.06253. A single passing TypeScript case accounted for 96.91\% of its sum. The registered analysis retains that case.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Common stream and matched eight-code-task audits. Top-1, stream error and both drifts are percentages. The end layer \(j\) changes with depth.}
+\label{tab:depth}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+Layers & MiB & tok/s & Top-1 & \(\Es\) & \(D_j\) & \(D_{93}\) & \(\TailRatio\) & \(A_{16}\)\\
+\midrule
+32 & 181.78 & 0.9809 & 98.31 & 7.83 & 19.25 & 15.26 & 0.792 & 1.023 \\
+40 & 227.23 & 1.0476 & 98.80 & 8.10 & 24.35 & 16.92 & 0.695 & 0.782 \\
+48 & 272.67 & 1.1138 & 98.80 & 8.36 & 26.59 & 20.19 & 0.759 & 0.726 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.93\linewidth]{figures/depth.pdf}
+\caption{Depth and quality. (a) Replay follows the D1 prefix and mask. Divergence from the Oracle uses the same eight audited code tasks at every depth. The dotted line marks the registered D1 limit. (b) Free applies the same mask while generating its own prefix. Counts include all 36 code tasks.}
+\label{fig:depth}
+\end{figure}
+
+At 40 layers Free passed 35 and D1 passed 36. The prespecified ceiling rule therefore triggered a further run on the first 32 HumanEval+ items, reusing their Oracle results. The subset overlaps the public stream. Oracle passed 30, D1 28 and Free 27. Only D1 reached the comparison floor of 28 among the two interventions. Of the discordant pairs, 2 favored D1 and 1 favored Free (two-sided exact McNemar \(p=1.0\)). The registered scenario A follows from this threshold crossing alone. It gives weak functional evidence. At 48 layers the four-pass gap also comes with a failed D1 distribution gate. The results leave open whether an online gate with no \(W\) can be competitive.
+
+A separate single run of the earlier 24-task timing sequence reached 1.00345 tok/s at 40 layers. The 1.0476 tok/s in Table~\ref{tab:depth} uses a different sequence. Forty is the largest tested passing depth. No measurement locates a break within 41--47 layers or establishes a throughput gain at a fixed quality level on another workload.
+
+\clearpage
+\subsection*{Phase 5\quad Retrospective comparison across models}
+\addcontentsline{toc}{subsection}{Retrospective comparison across models}
+We compare three earlier code experiments to ask whether local error predicts downstream drift. Figure~\ref{fig:geometry} puts the two error measures on a common scale and shows how drift changes after substitution ends.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Historical results. Pass counts compare each model's own quantized Oracle with its bypass arm. Speed changes are percentages. NL denotes the internal Japanese and English stream.}
+\label{tab:context}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Targeted & Code / 78 & Facts / 24 & Code rate & NL rate\\\midrule
+30B Coder & 16 / 48 & 59 to 60 & 21 to 21 & +12.25 & +4.54 \\
+gpt-oss-120b & 6 / 36 & 76 to 68 & 24 to 24 & +15.46 & +8.82 \\
+Qwen3-235B & 32 / 94 & 78 to 78 & 24 to 24 & +20.75 & +1.20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 30B Coder model used host memory, 32 resident experts per layer and no decay on acceptance \cite{coder}. The 120B model used six spaced SSD layers and four routed experts \cite{oss}. The 235B model used eight routed experts and 32 consecutive SSD layers. The earlier 78-task quality stream included 24 Python revisits. Timing used 78 code tasks for 30B and a 24-task stratum for the two SSD systems. The 30B diagnostics come from the corresponding reference arm before kernel integration. Model, quantization, placement and reasoning mode differ jointly. In particular, the 120B configuration lost eight code passes despite a speed gain. These three observations cannot identify a causal effect of depth or router width.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.92\linewidth]{figures/geometry.pdf}
+\caption{Earlier code audits. (a) The same prediction error is normalized by the expert output (\(R\)) or the residual stream (\(\Es\)). (b) The dotted reference marks unchanged mean drift. A tail ratio below one indicates contraction. The three configurations differ in both model and deployment.}
+\label{fig:geometry}
+\end{figure}
+
+\clearpage
+\section{Limitations}
+\paragraph{Storage and memory audit.}
+We used non-administrative sampling, working-set checks and device counters. In the depth and ablation stage 501/501 end-of-window checks were resident, but we observed 30551 system page outputs and 5783 process hard faults. The pinned allocation was 10.92\,GiB and maximum sampled device usage was 9.719\,GiB. Of 240 repeated read checks, 237 matched request bytes exactly and 0 were short. The counter covers the device, including unrelated traffic. Earlier crossover and public measurements each had a failed residency check and a retained repeat. Without kernel tracing we cannot attribute every fault or claim uninterrupted residency. These limits also apply to the throughput interpretation.
+
+\paragraph{Scope of replication.}
+The companion artifact independently aggregates numeric observations and frozen grader decisions. It includes the signed-direction test convention, the release digests and projections of the private protocols. The protocols preceded inference locally. This preprint does not provide an external registration timestamp. The artifact omits prompts, generated programs, checkpoints and model weights. It cannot rerun the GPU experiment or independently validate graders. Public examples may have appeared in pretraining, and the public subset and single hardware configuration limit external validity.
+
+\section{Conclusion}
+With a fixed additional memory budget, predicting routed outputs reduced SSD traffic and improved measured throughput compared with two whole-record caches on one system. First visits benefited after warm-up. The small functional differences against zero substitution, the failed 48-layer KL criterion and the losses on the 120B configuration constrain the claim. Session length, task success, distribution fidelity and elapsed time should be reported together.
+
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 303" width="700" height="303" role="img" aria-labelledby="title desc">
+<title id="title">Error and downstream contraction across earlier code experiments</title><desc id="desc">Paired local and stream-relative errors share a percentage axis. Tail ratios below one denote contraction. Drift grows on the 120B configuration only.</desc>
+<rect x="0.000" y="0.000" width="700.000" height="303.000" fill="#FFFFFF"/>
+<text x="6.000" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Model</text>
+<text x="230.370" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">(a) Relative error (%)</text>
+<text x="275.315" y="43.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Lower is better</text>
+<path d="M268.315 37.800L254.315 37.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M253.915 37.800L259.015 42.300" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M253.915 37.800L259.015 33.300" stroke="#575B5F" stroke-width="1.5"/>
+<text x="542.855" y="22.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">(b) Tail ratio</text>
+<text x="501.462" y="43.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Below 1 means contraction</text>
+<path d="M171.000 61.000L171.000 235.000" stroke="#575B5F" stroke-width="1"/>
+<text x="166.552" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0</text>
+<path d="M242.250 61.000L242.250 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="233.354" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">25</text>
+<path d="M313.500 61.000L313.500 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="304.604" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">50</text>
+<path d="M384.750 61.000L384.750 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="375.854" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">75</text>
+<path d="M456.000 61.000L456.000 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="442.656" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">100</text>
+<path d="M171.000 235.000L456.000 235.000" stroke="#575B5F" stroke-width="1"/>
+<path d="M506.000 61.000L506.000 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="490.432" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.50</text>
+<path d="M563.000 61.000L563.000 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="547.432" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.75</text>
+<path d="M620.000 61.000L620.000 235.000" stroke="#111111" stroke-width="1.6" stroke-dasharray="2 4"/>
+<text x="604.432" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">1.00</text>
+<path d="M677.000 61.000L677.000 235.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="661.432" y="256.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">1.25</text>
+<path d="M506.000 235.000L677.000 235.000" stroke="#575B5F" stroke-width="1"/>
+<text x="6.000" y="85.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Qwen3-Coder</text>
+<text x="6.000" y="104.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">30B, 16/48 layers</text>
+<path d="M186.447 86.000L391.503 86.000" stroke="#93999D" stroke-width="1.7"/>
+<rect x="181.147" y="80.700" width="10.600" height="10.600" fill="#0072B2"/>
+<path d="M391.503 79.375L398.128 86.000L391.503 92.625L384.878 86.000Z" stroke="#575B5F" stroke-width="2.3" fill="#FFFFFF"/>
+<rect x="194.447" y="67.150" width="33.190" height="15.300" fill="#FFFFFF"/>
+<text x="196.447" y="79.000" font-size="15" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">5.42</text>
+<rect x="341.973" y="67.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="343.973" y="79.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">77.37</text>
+<path d="M548.674 86.000L620.000 86.000" stroke="#0072B2" stroke-width="2.4"/>
+<rect x="543.374" y="80.700" width="10.600" height="10.600" fill="#0072B2"/>
+<rect x="527.909" y="62.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="529.909" y="74.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.687</text>
+<text x="6.000" y="145.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">gpt-oss</text>
+<text x="6.000" y="164.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">120B, 6/36 layers</text>
+<path d="M225.365 146.000L356.050 146.000" stroke="#93999D" stroke-width="1.7"/>
+<rect x="220.065" y="140.700" width="10.600" height="10.600" fill="#0072B2"/>
+<path d="M356.050 139.375L362.675 146.000L356.050 152.625L349.425 146.000Z" stroke="#575B5F" stroke-width="2.3" fill="#FFFFFF"/>
+<rect x="233.365" y="127.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="235.365" y="139.000" font-size="15" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">19.08</text>
+<rect x="306.520" y="127.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="308.520" y="139.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">64.93</text>
+<path d="M655.539 146.000L620.000 146.000" stroke="#C45200" stroke-width="2.4"/>
+<path d="M655.539 139.375L662.164 146.000L655.539 152.625L648.914 146.000Z" stroke="#C45200" stroke-width="2.3" fill="#FFFFFF"/>
+<rect x="634.774" y="122.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="636.774" y="134.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">1.156</text>
+<text x="6.000" y="205.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Qwen3</text>
+<text x="6.000" y="224.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">235B, 32/94 layers</text>
+<path d="M193.251 206.000L396.837 206.000" stroke="#93999D" stroke-width="1.7"/>
+<rect x="187.951" y="200.700" width="10.600" height="10.600" fill="#0072B2"/>
+<path d="M396.837 199.375L403.462 206.000L396.837 212.625L390.212 206.000Z" stroke="#575B5F" stroke-width="2.3" fill="#FFFFFF"/>
+<rect x="201.251" y="187.150" width="33.190" height="15.300" fill="#FFFFFF"/>
+<text x="203.251" y="199.000" font-size="15" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">7.81</text>
+<rect x="347.307" y="187.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="349.307" y="199.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">79.24</text>
+<path d="M550.368 206.000L620.000 206.000" stroke="#0072B2" stroke-width="2.4"/>
+<rect x="545.068" y="200.700" width="10.600" height="10.600" fill="#0072B2"/>
+<rect x="529.603" y="182.150" width="41.530" height="15.300" fill="#FFFFFF"/>
+<text x="531.603" y="194.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.695</text>
+<rect x="178.700" y="280.700" width="10.600" height="10.600" fill="#0072B2"/>
+<text x="197.000" y="291.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Stream</text>
+<path d="M349.000 279.375L355.625 286.000L349.000 292.625L342.375 286.000Z" stroke="#575B5F" stroke-width="2.3" fill="#FFFFFF"/>
+<text x="363.000" y="291.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Local</text>
+</svg>
