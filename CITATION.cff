@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "Please cite the preprint and the exact artifact version."
+title: "PlasticBypass for SSD-Offloaded Mixture-of-Experts Decoding"
+type: "software"
+authors: [{"name": "ryium"}]
+version: "1.0.0-rc.1"
+repository-code: "https://github.com/ryium/PlasticBypass"
+license: ["Apache-2.0", "CC-BY-4.0"]
+preferred-citation: {"type": "report", "title": "PlasticBypass for SSD-Offloaded Mixture-of-Experts Decoding", "authors": [{"name": "ryium"}], "year": 2026, "url": "https://github.com/ryium/PlasticBypass/blob/main/paper/PlasticBypass.pdf", "version": "1.0.0-rc.1"}

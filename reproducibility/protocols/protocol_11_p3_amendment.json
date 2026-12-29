@@ -1,0 +1,611 @@
+{
+  "ablation": {
+    "arms": {
+      "D1": 0.01,
+      "Isotropic-0.005": 0.005,
+      "Isotropic-weak-0.0005": 0.0005,
+      "No-Decay": 0
+    },
+    "evidence": "Directional specificity demonstrated mechanically on identical pre-update D states only. Claim empirical dominance only with quality pass and no deficit in successes or code tok/s vs each comparator plus lower code KL and fewer persistent high residual episodes. Otherwise report tradeoffs. Historical single passes are descriptive, not timing significance.",
+    "hits": "W immutable. D1 as frozen. N keep P. I/W update P=(1-a)P+2aI on acceptance. Teacher fixed alpha=.0002 all. Run 48 for each new arm. D reuses locked P1; recheck 12 matched pre-states to end, masks, outputs and metrics. Timing not rerun for D.",
+    "intervals": "By layer across all turns of each stream. Positive bypass run lengths include boundary-censored runs. Teacher distances between successive misses, report censored ends separately. Linear quantiles.",
+    "keys": {
+      "D": "D1",
+      "I": "Isotropic-0.005",
+      "N": "No-Decay",
+      "W": "Isotropic-weak-0.0005"
+    },
+    "lock": "Audit only. A maximal in-question run of >=8 successive accepted positions in the same layer with local relative residual >=1 at each. Count left/right censored. No cross-gap inference. High confidence >=.90 and residual >=1 as fraction of hits, and conditional on high confidence. Pearson and average-rank Spearman using hit-only actual error, and separately all proposals.",
+    "offline": "Save all audited phi, u, pre-trace and update size. At D hit, compare identity, both isotropic and directional trace, along-phi quadratic and remaining trace. Float64 reference; tr over 336; eigenvalues from symmetrized FP32 matrices in float64 at stream start, before each audit turn and both stream ends. Full turn-by-layer tr, longest streak, symmetry checks.",
+    "order": [
+      "D",
+      "N",
+      "I",
+      "W"
+    ],
+    "reservation": 190611456
+  },
+  "audit": [
+    0,
+    17,
+    24,
+    29,
+    34,
+    39,
+    44,
+    49,
+    78,
+    83,
+    98,
+    97
+  ],
+  "audit_ids": [
+    "orig00",
+    "orig17",
+    "ts0",
+    "ts5",
+    "sql0",
+    "sql5",
+    "json0",
+    "json5",
+    "ja8b00",
+    "ja8b12",
+    "en8b02",
+    "en8b01"
+  ],
+  "audit_rule": "First and last of each P1 code stratum, first and last of each of the two P1 language strata. No substitution. Compare to the same 12 of P1, not the original pooled 48. Include first prompt decision and EOS for logits; geometry decode only.",
+  "authority": "P3a then P3b then P4 only. Stop before OSS. Parent scope restrictions superseded solely for P3/P4. No writes on <SSD> or to earlier artifacts.",
+  "controls": "Identical frozen QD8 current routes, no speculation, cache or prefetch. Exact same fixture hashes. Fresh W/P and independent KV. Equal VRAM per layer count, including Free. Context 2048 greedy max 512; prefill teacher only. Reset between code and NL.",
+  "created": "2026-12-29T13:24:26+09:00",
+  "files": {
+    "p1": "151d596e41a97c602edf9b483700e9d32abbbede1f42d16837bfa18f7de18a28",
+    "p1_run": "5aaf84f58b1dd804751cd5aca09fbffac9577d3c985aa7d3f4cc59ac9eb31cab",
+    "p2": "89e3426aaa96f2d46f59ce3d31a8adc1e54f3e42811b7b506c6911437700950d",
+    "p2_run": "d8ad901c84a29e1f33f77f5b0368bafe287a3620cbf3f58cf306e981fdd65c93"
+  },
+  "gate": {
+    "decision": "Unrounded. All criteria required, including trailing format. No KL or geometry test on NL for promotion.",
+    "denominators": [
+      36,
+      8,
+      48
+    ],
+    "max_abnormal": 0,
+    "max_code_kl": 0.05,
+    "min_code": 35,
+    "min_code_top1": 0.95,
+    "min_factual": 7,
+    "nl_all": 12
+  },
+  "geometry": "KL(O || arm) nats; mean and max over all audit logits. Relative L2 local error, E_stream denominator pre-MoE residual, cosine over accepted positions only, undefined cosine for zero. Mean post-layer relative L2 drift over all decoded positions. A_tail and A16 ratios of pooled means at 93 and last+16 vs last; zero denominator undefined. Per layer increments D[l]-D[l-1] are associations, not isolated causal effects.",
+  "he": {
+    "arms": [
+      "H",
+      "Z"
+    ],
+    "ids": [
+      "HumanEval/12",
+      "HumanEval/76",
+      "HumanEval/39",
+      "HumanEval/27",
+      "HumanEval/77",
+      "HumanEval/28",
+      "HumanEval/87",
+      "HumanEval/102",
+      "HumanEval/80",
+      "HumanEval/158",
+      "HumanEval/35",
+      "HumanEval/141",
+      "HumanEval/128",
+      "HumanEval/121",
+      "HumanEval/65",
+      "HumanEval/60",
+      "HumanEval/96",
+      "HumanEval/37",
+      "HumanEval/86",
+      "HumanEval/46",
+      "HumanEval/26",
+      "HumanEval/155",
+      "HumanEval/103",
+      "HumanEval/21",
+      "HumanEval/133",
+      "HumanEval/64",
+      "HumanEval/57",
+      "HumanEval/105",
+      "HumanEval/90",
+      "HumanEval/0",
+      "HumanEval/94",
+      "HumanEval/58"
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "oracle": "Reuse first 32 P2a Oracle and scores. P2a fixture and grading rules unmodified, no Oracle rerun. Report base plus full. Primary full, max loss 2 vs subset Oracle and no abnormal for D and F; paired counts + exact descriptive McNemar. No HE shadow audit.",
+    "source": "286a85a0ff37884296193cf2017e4b6b9fa5e96820bcdd0ae564359ade5c59d7",
+    "trigger": "At largest passing expanded depth or 40 if none, execute iff D minus Free <3 and Free>=33 on code. Exactly 3 is not a trigger. Never invoke if >=4. No 48 if D40 fails."
+  },
+  "ids": [
+    "orig00",
+    "orig01",
+    "orig02",
+    "orig03",
+    "orig04",
+    "orig05",
+    "orig06",
+    "orig07",
+    "orig08",
+    "orig09",
+    "orig10",
+    "orig11",
+    "orig12",
+    "orig13",
+    "orig14",
+    "orig15",
+    "orig16",
+    "orig17",
+    "ts0",
+    "ts1",
+    "ts2",
+    "ts3",
+    "ts4",
+    "ts5",
+    "sql0",
+    "sql1",
+    "sql2",
+    "sql3",
+    "sql4",
+    "sql5",
+    "json0",
+    "json1",
+    "json2",
+    "json3",
+    "json4",
+    "json5",
+    "ja8b00",
+    "ja8b01",
+    "ja8b10",
+    "ja8b11",
+    "ja8b02",
+    "ja8b12",
+    "en8b02",
+    "en8b12",
+    "en8b22",
+    "en8b32",
+    "en8b00",
+    "en8b01"
+  ],
+  "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    78,
+    79,
+    81,
+    82,
+    80,
+    83,
+    98,
+    101,
+    104,
+    107,
+    96,
+    97
+  ],
+  "inherit": {
+    "P0": {
+      "d1_s": 300,
+      "idle_s": 300,
+      "max_gpu_GiB": 10.5,
+      "max_pinned_GiB": 11.39,
+      "memory": "approved non-admin B. PDH + process fault totals and IO + QueryWorkingSetEx Valid, Locked and CUDA pinned. Optional native process aggregate hard-fault count only when cross-checked. ETW events, losses and fault address attribution unavailable (null). System paging is not a per-process attribution. All events retained.",
+      "min_free_MiB": 512,
+      "observer": "2 symmetric O N N O (full observer On vs sampled observer paused) blocks of 32 identical oracle steps with counters outside timing. Absolute difference <=1% target. Outside target disclose, do not silently drop measurements.",
+      "oracle_s": 300,
+      "probe_ids": "calibration only including diagnostic decode, fresh models states before P1. Calibration uses only Oracle calibration turns, never P1 outputs.",
+      "require_all_pages_valid": true,
+      "resident_s": 300,
+      "verify": "SHA before and after. Direct IO verification for 78 D shards, repeat same eight offsets 48 times across two sizes. No D file writes. IOCTL excess including device-wide writes reported separately."
+    },
+    "d1": {
+      "D": 336,
+      "alpha": 0.0002,
+      "beta": 0.01,
+      "eps": 1e-08,
+      "gamma": 0.5,
+      "hidden": 4096,
+      "precision": "FP32",
+      "reserved_each": 190611456,
+      "router": 128,
+      "rule": "9C features and RLS. Hits only P += .01 vvT/(phi dot v) for v=2phi-u if denominator>1e-6. No changes in prefill.",
+      "sketch": 208,
+      "tau": 0.7
+    },
+    "generation": "Gate 1 official template, existing prefix+req exactly. Greedy context 2048 max_new 512, no intervention. Decode only. Non-EOS, internal special token or blank = abnormal and failed. Grade original discovery2 for code and grade_nl for all NL. Facts denominator original qa flag only.",
+    "model": "unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF",
+    "quant": "UD-Q2_K_XL",
+    "revision": "437d6915c5c512869e4cf8b16b840bbe3fb172bc",
+    "starts": "Reset all mutable states at each pass and at code/NL boundary only. Verify Gate2 per-prompt fixtures by SHA256. Same restored prompt logits + KV. No prompt or grading changes.",
+    "stops": [
+      151645,
+      151643
+    ],
+    "storage": {
+      "alignment": 4096,
+      "design": "Phase 10 QD8, <SSD> read only, post-router same-layer requests only. Static/LFU only as controls. No lookahead, speculation or persistent session carry.",
+      "flags": "NO_BUFFERING|OVERLAPPED",
+      "physical_disk": "<SSD>",
+      "qd": 8,
+      "resident": "0..7,86..93, first 26 experts VRAM and next 102 pinned",
+      "ssd_bytes": 69174558720,
+      "ssd_layers": [
+        8,
+        85
+      ]
+    }
+  },
+  "memory": "No ETW/elevation. Frozen process counters + IOCTL, QueryWorkingSetEx all 2862000 payload pages and pad at each checkpoint. Flush/fsync before committing. CUDA allocated/reserved, NVML whole GPU 10.5 GiB ceiling, 11722756096 pinned. Preserve each incident separately. First valid retry from same checkpoint after resources recover, compare identities, report sensitivity. Stop on persistent fault or divergent deterministic replay. Hash 78 shards via Direct I/O, no writes on <SSD>.",
+  "parents": [
+    "e015dddddb747361da30bc11d93ff8de78886ec692b2b3aeebc9b5a85f3a681c",
+    "286a85a0ff37884296193cf2017e4b6b9fa5e96820bcdd0ae564359ade5c59d7"
+  ],
+  "paths": "D40 F40 12 independent D/R audits then if D40 passes D48 F48 12 D/R audits. Free zeros only routed output at identical D positions through common length then full teacher for excess. Replay forced D tokens/mask on separate KV. Compare D1 quality using D1 code audit. Free functional metrics and paired Replay distribution metrics separately; no free-run KL claim.",
+  "scaling": {
+    "32": {
+      "added": [],
+      "bytes": 190611456,
+      "layers": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    "40": {
+      "added": [
+        [
+          27,
+          30
+        ],
+        [
+          63,
+          66
+        ]
+      ],
+      "bytes": 238264320,
+      "layers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66
+      ]
+    },
+    "48": {
+      "added": [
+        [
+          23,
+          26
+        ],
+        [
+          67,
+          70
+        ]
+      ],
+      "bytes": 285917184,
+      "layers": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ]
+    }
+  },
+  "scenario": {
+    "A": "At an expanded depth with D pass, positive speed gain over common Oracle and either functional gap >=4 or only Free falls outside functional gate (code/QA/termination). Or D pass at that depth, D passes paired HE and D-F >=4 or only Free misses HE functional gate. State which evidence including discordance across depths. Audit failure by itself is not functional. No claim of significance solely from thresholds.",
+    "B": "Both pass 48 functional and matched distribution criteria and both pass HE32 with absolute functional gaps <=2 on both and no earlier A. Supports testing autonomous P-only gate but teacher-mask Free is not autonomous.",
+    "unresolved": "Neither or conflicting. A mixed functional gap 2-3 without gate crossing is not evidence of dominance. Report effect on errors independently and distinguish precomputed masks from an online P-only policy."
+  },
+  "speed24": {
+    "arm": "T",
+    "ids": [
+      {
+        "id": "orig00",
+        "j": 0
+      },
+      {
+        "id": "orig01",
+        "j": 1
+      },
+      {
+        "id": "orig02",
+        "j": 2
+      },
+      {
+        "id": "orig03",
+        "j": 3
+      },
+      {
+        "id": "orig04",
+        "j": 4
+      },
+      {
+        "id": "orig05",
+        "j": 5
+      },
+      {
+        "id": "orig06",
+        "j": 6
+      },
+      {
+        "id": "orig07",
+        "j": 7
+      },
+      {
+        "id": "ts0",
+        "j": 24
+      },
+      {
+        "id": "ts1",
+        "j": 25
+      },
+      {
+        "id": "ts2",
+        "j": 26
+      },
+      {
+        "id": "ts3",
+        "j": 27
+      },
+      {
+        "id": "sql0",
+        "j": 34
+      },
+      {
+        "id": "sql1",
+        "j": 35
+      },
+      {
+        "id": "sql2",
+        "j": 36
+      },
+      {
+        "id": "sql3",
+        "j": 37
+      },
+      {
+        "id": "json0",
+        "j": 44
+      },
+      {
+        "id": "json1",
+        "j": 45
+      },
+      {
+        "id": "json2",
+        "j": 46
+      },
+      {
+        "id": "json3",
+        "j": 47
+      },
+      {
+        "id": "orig00",
+        "j": 54
+      },
+      {
+        "id": "orig01",
+        "j": 55
+      },
+      {
+        "id": "orig02",
+        "j": 56
+      },
+      {
+        "id": "orig03",
+        "j": 57
+      }
+    ],
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      24,
+      25,
+      26,
+      27,
+      34,
+      35,
+      36,
+      37,
+      44,
+      45,
+      46,
+      47,
+      54,
+      55,
+      56,
+      57
+    ],
+    "protocol": "25f04400fa54d3e52fd7f2710742dbfd43943a1d54fa1f4f9d16fd564b4e4a44",
+    "when": "Largest passing expanded depth only. Fresh single timing using Phase10 ABBA code order, instrumentation of Phase10, no significance test. Report >1.0 tok/s and compare to 0.970."
+  },
+  "stop": "P4",
+  "timing": "No post-exclusions. Sum steps/sum decoder wall. Disk savings completed and controller separately vs Oracle per step, including absolute totals. Report added-band telemetry. No synthetic data for Gate 1 depths or absent branches.",
+  "version": "1.1B+P3"
+}

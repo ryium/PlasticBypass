@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 263" width="700" height="263" role="img" aria-labelledby="title desc">
+<title id="title">Throughput before and after the first 100 decode steps</title><desc id="desc">Two aligned panels show percentage changes in D1 throughput relative to Oracle. Both public streams slow down at first and speed up after the first 100 steps.</desc>
+<rect x="0.000" y="0.000" width="700.000" height="263.000" fill="#FFFFFF"/>
+<text x="6.000" y="65.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">First 100</text>
+<text x="6.000" y="123.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">After 100</text>
+<text x="6.000" y="181.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">All steps</text>
+<text x="176.630" y="22.000" font-size="18" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">(a) HumanEval+</text>
+<path d="M114.800 36.000L114.800 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="103.962" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">-10</text>
+<path d="M158.000 36.000L158.000 205.000" stroke="#111111" stroke-width="1.4"/>
+<text x="153.830" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0</text>
+<path d="M201.200 36.000L201.200 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="192.860" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">10</text>
+<path d="M244.400 36.000L244.400 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="236.060" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">20</text>
+<path d="M287.600 36.000L287.600 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="279.260" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">30</text>
+<path d="M330.800 36.000L330.800 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="322.460" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">40</text>
+<path d="M374.000 36.000L374.000 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="365.660" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">50</text>
+<path d="M114.800 205.000L374.000 205.000" stroke="#575B5F" stroke-width="1"/>
+<rect x="150.700" y="44.000" width="7.300" height="30.000" fill="#C45200"/>
+<rect x="165.000" y="51.960" width="54.688" height="16.320" fill="#FFFFFF"/>
+<text x="167.000" y="64.600" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">-1.69%</text>
+<rect x="158.000" y="102.000" width="201.499" height="30.000" fill="#0072B2"/>
+<text x="286.899" y="122.600" font-size="16" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">+46.64%</text>
+<rect x="158.000" y="160.000" width="198.759" height="30.000" fill="#0072B2"/>
+<text x="284.159" y="180.600" font-size="16" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">+46.01%</text>
+<text x="499.401" y="22.000" font-size="18" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">(b) GSM8K</text>
+<path d="M415.800 36.000L415.800 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="404.963" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">-10</text>
+<path d="M459.000 36.000L459.000 205.000" stroke="#111111" stroke-width="1.4"/>
+<text x="454.830" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0</text>
+<path d="M502.200 36.000L502.200 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="493.860" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">10</text>
+<path d="M545.400 36.000L545.400 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="537.060" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">20</text>
+<path d="M588.600 36.000L588.600 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="580.260" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">30</text>
+<path d="M631.800 36.000L631.800 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="623.460" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">40</text>
+<path d="M675.000 36.000L675.000 205.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="666.660" y="226.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">50</text>
+<path d="M415.800 205.000L675.000 205.000" stroke="#575B5F" stroke-width="1"/>
+<rect x="452.233" y="44.000" width="6.767" height="30.000" fill="#C45200"/>
+<rect x="466.000" y="51.960" width="54.688" height="16.320" fill="#FFFFFF"/>
+<text x="468.000" y="64.600" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">-1.57%</text>
+<rect x="459.000" y="102.000" width="169.182" height="30.000" fill="#0072B2"/>
+<text x="555.582" y="122.600" font-size="16" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">+39.16%</text>
+<rect x="459.000" y="160.000" width="162.562" height="30.000" fill="#0072B2"/>
+<text x="548.962" y="180.600" font-size="16" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">+37.63%</text>
+<text x="158.856" y="256.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">D1 throughput change relative to Oracle (%)</text>
+<text x="505.444" y="256.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Higher is better</text>
+<path d="M614.144 250.800L628.144 250.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M628.544 250.800L623.444 246.300" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M628.544 250.800L623.444 255.300" stroke="#575B5F" stroke-width="1.5"/>
+</svg>

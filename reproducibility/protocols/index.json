@@ -1,0 +1,26 @@
+{
+  "protocol_10.json": {
+    "distribution_sha256": "c45a91259b79ea610710c4933fd9cb5d74500cdc8f4ef3809f474bba9ccb856e",
+    "source_sha256": "53327d4f81137b9de664a8804e9dc6e23a252f27415900f287d23b51d0c0827a"
+  },
+  "protocol_10_gate2.json": {
+    "distribution_sha256": "9ca17832b7d918434fec0ab268e1e9939fa00c73043757d888ed4fa62b65955a",
+    "source_sha256": "25f04400fa54d3e52fd7f2710742dbfd43943a1d54fa1f4f9d16fd564b4e4a44"
+  },
+  "protocol_11.json": {
+    "distribution_sha256": "0cf479b4a84e0c20b1ef57719a3b134207dde988f51bc10e696c888fc686e929",
+    "source_sha256": "e015dddddb747361da30bc11d93ff8de78886ec692b2b3aeebc9b5a85f3a681c"
+  },
+  "protocol_11_p2_amendment.json": {
+    "distribution_sha256": "cfba999d8b688202f8dcb94e6b2ef72264f974f1319672fe85b0c0d87f63ce7c",
+    "source_sha256": "286a85a0ff37884296193cf2017e4b6b9fa5e96820bcdd0ae564359ade5c59d7"
+  },
+  "protocol_11_p3_amendment.json": {
+    "distribution_sha256": "5f4456f272ad91d62bf7cd4b4d4b6acb8e25bfd03723bf85f798bf1470357d7c",
+    "source_sha256": "495ea48c89ea86a04960fd7e8fe1fd56fb47eec5aa46a07b1a118a802ec97852"
+  },
+  "protocol_9c.json": {
+    "distribution_sha256": "545b6c0ed8e70e4f061ab8e0d5b2b43f9fb0c8ddf71cf381446f16819262fff5",
+    "source_sha256": "4ef16752cb7fd16f2a94b131a9eb4641807f9b1eb996f59b602d071f7676a68f"
+  }
+}

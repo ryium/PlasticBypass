@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 325" width="700" height="325" role="img" aria-labelledby="title desc">
+<title id="title">Decay and throughput at 32 layers</title><desc id="desc">One code stream and eight code audits per rule. No decay has the highest rate. Strong isotropic decay has the lowest mean forward KL.</desc>
+<rect x="0.000" y="0.000" width="700.000" height="325.000" fill="#FFFFFF"/>
+<text x="12.000" y="23.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Mean forward KL (nats)</text>
+<text x="236.904" y="23.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Lower is better</text>
+<path d="M222.904 10.800L222.904 24.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M222.904 25.200L218.404 20.100" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M222.904 25.200L227.404 20.100" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M76.000 258.000L654.000 258.000" stroke="#575B5F" stroke-width="1"/>
+<text x="33.864" y="263.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.00</text>
+<path d="M76.000 204.500L654.000 204.500" stroke="#D8DCE0" stroke-width="1"/>
+<text x="33.864" y="209.500" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.02</text>
+<path d="M76.000 151.000L654.000 151.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="33.864" y="156.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.04</text>
+<path d="M76.000 97.500L654.000 97.500" stroke="#D8DCE0" stroke-width="1"/>
+<text x="33.864" y="102.500" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.06</text>
+<path d="M76.000 44.000L654.000 44.000" stroke="#D8DCE0" stroke-width="1"/>
+<text x="33.864" y="49.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.08</text>
+<path d="M76.000 258.000L76.000 264.000" stroke="#575B5F" stroke-width="1"/>
+<text x="60.432" y="283.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.85</text>
+<path d="M220.500 258.000L220.500 264.000" stroke="#575B5F" stroke-width="1"/>
+<text x="204.932" y="283.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.90</text>
+<path d="M365.000 258.000L365.000 264.000" stroke="#575B5F" stroke-width="1"/>
+<text x="349.432" y="283.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">0.95</text>
+<path d="M509.500 258.000L509.500 264.000" stroke="#575B5F" stroke-width="1"/>
+<text x="493.932" y="283.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">1.00</text>
+<path d="M654.000 258.000L654.000 264.000" stroke="#575B5F" stroke-width="1"/>
+<text x="638.432" y="283.000" font-size="16" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">1.05</text>
+<path d="M76.000 44.000L76.000 258.000" stroke="#575B5F" stroke-width="1"/>
+<text x="206.857" y="316.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Code throughput (tok/s)</text>
+<text x="399.442" y="316.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Higher is better</text>
+<path d="M508.143 310.800L522.143 310.800" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M522.543 310.800L517.442 306.300" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M522.543 310.800L517.442 315.300" stroke="#575B5F" stroke-width="1.5"/>
+<path d="M545.171 81.754L557.171 69.754" stroke="#111111" stroke-width="2.8"/>
+<path d="M545.171 69.754L557.171 81.754" stroke="#111111" stroke-width="2.8"/>
+<rect x="462.363" y="68.324" width="75.808" height="17.340" fill="#FFFFFF"/>
+<text x="464.363" y="81.754" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">No decay</text>
+<path d="M438.965 165.504L446.465 173.004L438.965 180.504L431.465 173.004Z" stroke="#575B5F" stroke-width="2.3" fill="#FFFFFF"/>
+<rect x="288.688" y="165.574" width="136.277" height="17.340" fill="#FFFFFF"/>
+<text x="290.688" y="179.004" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Isotropic (0.0005)</text>
+<path d="M144.352 224.144L150.352 236.144L138.352 236.144Z" stroke="#575B5F" stroke-width="2.3" fill="#FFFFFF"/>
+<rect x="158.352" y="223.914" width="126.825" height="17.340" fill="#FFFFFF"/>
+<text x="160.352" y="237.344" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Isotropic (0.005)</text>
+<rect x="448.279" y="140.236" width="12.000" height="12.000" fill="#0072B2"/>
+<rect x="467.279" y="138.806" width="25.726" height="17.340" fill="#FFFFFF"/>
+<text x="469.279" y="152.236" font-size="17" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">D1</text>
+</svg>

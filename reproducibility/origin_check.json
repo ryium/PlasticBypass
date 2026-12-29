@@ -1,0 +1,28 @@
+{
+  "absolute_tolerance": 2e-10,
+  "comparisons": {
+    "10": 5,
+    "8": 5,
+    "9": 5,
+    "P1": 460,
+    "P1b": 198,
+    "P2": 355,
+    "P3": 1916
+  },
+  "relative_tolerance": 1e-10,
+  "scope": "Local cross-check against frozen private summaries. Distribution verification starts from projected observations.",
+  "source_summary_sha256": {
+    "10": "66d9f4c7594d811055f387cab11b9db387d5b15265354443fdb19a104d5aaed4",
+    "8B2_drift": "7394861bba1c61bee384c4bb7e02feefe7ee80f46c788d491e1472b4c30223d1",
+    "8B2_geom": "2b679ef25bfc5839d46d541f2ea436de73868c7727c7925a39d410adcdc340bc",
+    "8C": "d504f174f2896133ea088d5a38a85e9471ea908663390f4ae36c2a863c6f843c",
+    "9C": "f41ade22f9c90724ca64f1b7dde7f3d39b69fee044d2917909ded5efb10d8c81",
+    "9C_geom": "e521abe15b67b99fd78fe5884029f1370b3f2567d5eba0cf47b49ae2e31dc67a",
+    "P1": "b871b72d57fb976d381a33b037eddd68475cd570aa6da2bee285df55a5e6929a",
+    "P1b": "43e79145ea881d563c4061e847f65412db120439170ea24b944d85cf6f575d91",
+    "P2": "3e1622f06263a5de83288778a64c858a2b156a7a9ab1ae3bd9ca59da1256dcaa",
+    "P3": "07e0234ce198c914aa7af1c180c6fc94d813bbffdabe99289ebda407a258fef8"
+  },
+  "status": "pass",
+  "total": 2944
+}

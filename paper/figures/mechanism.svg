@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 308" width="700" height="308" role="img" aria-labelledby="title desc">
+<title id="title">PlasticBypass at one decode step</title><desc id="desc">A joint feature of the hidden state and router weights drives the prediction matrix W and the confidence matrix P. A score of at least 0.70 bypasses expert reads and decays P only. Otherwise the SSD experts supply the output and a learning signal for W and P. Dashed arrows show updates for future steps.</desc>
+<rect x="0.000" y="0.000" width="700.000" height="308.000" fill="#FFFFFF"/>
+<text x="12.992" y="89.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Hidden state</text>
+<rect x="19.000" y="101.000" width="8.000" height="20.000" fill="#667684"/>
+<rect x="29.000" y="101.000" width="8.000" height="20.000" fill="#D8DFE3"/>
+<rect x="39.000" y="101.000" width="8.000" height="20.000" fill="#394855"/>
+<rect x="49.000" y="101.000" width="8.000" height="20.000" fill="#AAB7C1"/>
+<rect x="59.000" y="101.000" width="8.000" height="20.000" fill="#667684"/>
+<rect x="69.000" y="101.000" width="8.000" height="20.000" fill="#394855"/>
+<rect x="79.000" y="101.000" width="8.000" height="20.000" fill="#D8DFE3"/>
+<rect x="89.000" y="101.000" width="8.000" height="20.000" fill="#AAB7C1"/>
+<rect x="17.000" y="177.000" width="5.000" height="12.000" fill="#30373D"/>
+<rect x="24.000" y="187.000" width="5.000" height="2.000" fill="#D8DCE0"/>
+<rect x="31.000" y="183.000" width="5.000" height="6.000" fill="#30373D"/>
+<rect x="38.000" y="169.000" width="5.000" height="20.000" fill="#30373D"/>
+<rect x="45.000" y="187.000" width="5.000" height="2.000" fill="#D8DCE0"/>
+<rect x="52.000" y="187.000" width="5.000" height="2.000" fill="#D8DCE0"/>
+<rect x="59.000" y="178.000" width="5.000" height="11.000" fill="#30373D"/>
+<rect x="66.000" y="185.000" width="5.000" height="4.000" fill="#30373D"/>
+<rect x="73.000" y="187.000" width="5.000" height="2.000" fill="#D8DCE0"/>
+<rect x="80.000" y="180.000" width="5.000" height="9.000" fill="#30373D"/>
+<rect x="87.000" y="171.000" width="5.000" height="18.000" fill="#30373D"/>
+<rect x="94.000" y="183.000" width="5.000" height="6.000" fill="#30373D"/>
+<text x="3.828" y="210.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Router weights</text>
+<path d="M106.000 111.000L122.000 111.000" stroke="#30373D" stroke-width="1.8"/>
+<path d="M106.000 178.000L122.000 178.000" stroke="#30373D" stroke-width="1.8"/>
+<path d="M122.000 111.000L122.000 178.000" stroke="#30373D" stroke-width="1.8"/>
+<path d="M122.000 146.000L144.000 146.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M150.00 146.00L141.00 150.00L141.00 142.00Z" fill="#30373D"/>
+<text x="155.516" y="77.000" font-size="17" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Fast weights</text>
+<text x="168.448" y="104.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">W</text>
+<rect x="155.000" y="125.000" width="7.000" height="7.000" fill="#B8DEEE"/>
+<rect x="164.000" y="125.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="173.000" y="125.000" width="7.000" height="7.000" fill="#B8DEEE"/>
+<rect x="182.000" y="125.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="191.000" y="125.000" width="7.000" height="7.000" fill="#B8DEEE"/>
+<rect x="155.000" y="134.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="164.000" y="134.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="173.000" y="134.000" width="7.000" height="7.000" fill="#77B7D7"/>
+<rect x="182.000" y="134.000" width="7.000" height="7.000" fill="#77B7D7"/>
+<rect x="191.000" y="134.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="155.000" y="143.000" width="7.000" height="7.000" fill="#338DBF"/>
+<rect x="164.000" y="143.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="173.000" y="143.000" width="7.000" height="7.000" fill="#338DBF"/>
+<rect x="182.000" y="143.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="191.000" y="143.000" width="7.000" height="7.000" fill="#338DBF"/>
+<rect x="155.000" y="152.000" width="7.000" height="7.000" fill="#77B7D7"/>
+<rect x="164.000" y="152.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="173.000" y="152.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="182.000" y="152.000" width="7.000" height="7.000" fill="#77B7D7"/>
+<rect x="191.000" y="152.000" width="7.000" height="7.000" fill="#77B7D7"/>
+<rect x="155.000" y="161.000" width="7.000" height="7.000" fill="#B8DEEE"/>
+<rect x="164.000" y="161.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="173.000" y="161.000" width="7.000" height="7.000" fill="#B8DEEE"/>
+<rect x="182.000" y="161.000" width="7.000" height="7.000" fill="#0072B2"/>
+<rect x="191.000" y="161.000" width="7.000" height="7.000" fill="#B8DEEE"/>
+<text x="152.660" y="189.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Predict</text>
+<text x="234.664" y="104.000" font-size="16" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">P</text>
+<rect x="219.000" y="125.000" width="7.000" height="7.000" fill="#394855"/>
+<rect x="228.000" y="125.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="237.000" y="125.000" width="7.000" height="7.000" fill="#AAB7C1"/>
+<rect x="246.000" y="125.000" width="7.000" height="7.000" fill="#D8DFE3"/>
+<rect x="255.000" y="125.000" width="7.000" height="7.000" fill="#D8DFE3"/>
+<rect x="219.000" y="134.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="228.000" y="134.000" width="7.000" height="7.000" fill="#394855"/>
+<rect x="237.000" y="134.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="246.000" y="134.000" width="7.000" height="7.000" fill="#AAB7C1"/>
+<rect x="255.000" y="134.000" width="7.000" height="7.000" fill="#D8DFE3"/>
+<rect x="219.000" y="143.000" width="7.000" height="7.000" fill="#AAB7C1"/>
+<rect x="228.000" y="143.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="237.000" y="143.000" width="7.000" height="7.000" fill="#394855"/>
+<rect x="246.000" y="143.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="255.000" y="143.000" width="7.000" height="7.000" fill="#AAB7C1"/>
+<rect x="219.000" y="152.000" width="7.000" height="7.000" fill="#D8DFE3"/>
+<rect x="228.000" y="152.000" width="7.000" height="7.000" fill="#AAB7C1"/>
+<rect x="237.000" y="152.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="246.000" y="152.000" width="7.000" height="7.000" fill="#394855"/>
+<rect x="255.000" y="152.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="219.000" y="161.000" width="7.000" height="7.000" fill="#D8DFE3"/>
+<rect x="228.000" y="161.000" width="7.000" height="7.000" fill="#D8DFE3"/>
+<rect x="237.000" y="161.000" width="7.000" height="7.000" fill="#AAB7C1"/>
+<rect x="246.000" y="161.000" width="7.000" height="7.000" fill="#667684"/>
+<rect x="255.000" y="161.000" width="7.000" height="7.000" fill="#394855"/>
+<text x="214.575" y="189.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">Score s</text>
+<path d="M266.000 146.000L275.000 146.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M281.00 146.00L272.00 150.00L272.00 142.00Z" fill="#30373D"/>
+<path d="M283.00 146.00L320.00 114.00L357.00 146.00L320.00 178.00Z" fill="#FFFFFF" stroke="#30373D" stroke-width="1.8"/>
+<text x="303.327" y="151.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Gate</text>
+<text x="331.000" y="65.000" font-size="16" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">s</text>
+<path d="M344.700 55.000L353.300 59.000" stroke="#0072B2" stroke-width="1.6"/>
+<path d="M353.300 59.000L344.700 63.000" stroke="#0072B2" stroke-width="1.6"/>
+<path d="M344.500 66.000L353.500 66.000" stroke="#0072B2" stroke-width="1.5"/>
+<text x="360.000" y="65.000" font-size="16" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">0.70</text>
+<path d="M320.000 113.000L320.000 80.000" stroke="#0072B2" stroke-width="2.1"/>
+<path d="M320.000 80.000L421.000 80.000" stroke="#0072B2" stroke-width="2.1"/>
+<path d="M427.00 80.00L418.00 84.00L418.00 76.00Z" fill="#0072B2"/>
+<text x="423.432" y="57.000" font-size="16" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">Use prediction</text>
+<rect x="440.000" y="70.000" width="8.000" height="20.000" fill="#338DBF"/>
+<rect x="450.000" y="70.000" width="8.000" height="20.000" fill="#B8DEEE"/>
+<rect x="460.000" y="70.000" width="8.000" height="20.000" fill="#0072B2"/>
+<rect x="470.000" y="70.000" width="8.000" height="20.000" fill="#77B7D7"/>
+<rect x="480.000" y="70.000" width="8.000" height="20.000" fill="#338DBF"/>
+<rect x="490.000" y="70.000" width="8.000" height="20.000" fill="#0072B2"/>
+<rect x="500.000" y="70.000" width="8.000" height="20.000" fill="#B8DEEE"/>
+<rect x="510.000" y="70.000" width="8.000" height="20.000" fill="#77B7D7"/>
+<text x="431.067" y="111.000" font-size="15" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">No SSD reads</text>
+<path d="M530.000 80.000L593.000 80.000" stroke="#0072B2" stroke-width="2.1"/>
+<path d="M593.000 79.000L593.000 146.000" stroke="#0072B2" stroke-width="2.1"/>
+<path d="M479.000 40.000L479.000 19.000" stroke="#0072B2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M479.000 19.000L207.000 19.000" stroke="#0072B2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M207.000 19.000L207.000 52.000" stroke="#0072B2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M207.00 58.00L211.00 49.00L203.00 49.00Z" fill="#0072B2"/>
+<rect x="268.000" y="10.000" width="150.000" height="18.000" fill="#FFFFFF"/>
+<text x="277.967" y="24.000" font-size="15" fill="#0072B2" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">D1 decay on P only</text>
+<text x="327.000" y="200.000" font-size="16" fill="#30373D" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">s</text>
+<path d="M349.300 190.000L340.700 194.000" stroke="#30373D" stroke-width="1.6"/>
+<path d="M340.700 194.000L349.300 198.000" stroke="#30373D" stroke-width="1.6"/>
+<text x="356.000" y="200.000" font-size="16" fill="#30373D" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">0.70</text>
+<path d="M320.000 179.000L320.000 217.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M320.000 217.000L399.000 217.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M405.00 217.00L396.00 221.00L396.00 213.00Z" fill="#30373D"/>
+<rect x="410.000" y="198.000" width="44.000" height="11.000" fill="#30373D"/>
+<rect x="416.000" y="202.000" width="17.000" height="3.000" fill="#FFFFFF"/>
+<rect x="445.000" y="202.000" width="3.000" height="3.000" fill="#FFFFFF"/>
+<rect x="410.000" y="211.000" width="44.000" height="11.000" fill="#30373D"/>
+<rect x="416.000" y="215.000" width="17.000" height="3.000" fill="#FFFFFF"/>
+<rect x="445.000" y="215.000" width="3.000" height="3.000" fill="#FFFFFF"/>
+<rect x="410.000" y="224.000" width="44.000" height="11.000" fill="#30373D"/>
+<rect x="416.000" y="228.000" width="17.000" height="3.000" fill="#FFFFFF"/>
+<rect x="445.000" y="228.000" width="3.000" height="3.000" fill="#FFFFFF"/>
+<text x="398.655" y="256.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">SSD read</text>
+<path d="M460.000 217.000L486.000 217.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M492.00 217.00L483.00 221.00L483.00 213.00Z" fill="#30373D"/>
+<rect x="497.000" y="198.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="500.000" y="202.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="500.000" y="206.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="500.000" y="210.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="514.000" y="198.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="517.000" y="202.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="517.000" y="206.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="517.000" y="210.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="531.000" y="198.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="534.000" y="202.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="534.000" y="206.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="534.000" y="210.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="548.000" y="198.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="551.000" y="202.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="551.000" y="206.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="551.000" y="210.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="497.000" y="219.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="500.000" y="223.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="500.000" y="227.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="500.000" y="231.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="514.000" y="219.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="517.000" y="223.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="517.000" y="227.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="517.000" y="231.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="531.000" y="219.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="534.000" y="223.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="534.000" y="227.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="534.000" y="231.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="548.000" y="219.000" width="14.000" height="17.000" fill="#30373D"/>
+<rect x="551.000" y="223.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="551.000" y="227.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<rect x="551.000" y="231.000" width="8.000" height="1.200" fill="#FFFFFF"/>
+<text x="497.067" y="256.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">8 experts</text>
+<path d="M567.000 217.000L593.000 217.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M593.000 218.000L593.000 146.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M530.000 265.000L530.000 287.000" stroke="#575B5F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M530.000 287.000L207.000 287.000" stroke="#575B5F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M207.000 287.000L207.000 207.000" stroke="#575B5F" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M207.00 201.00L203.00 210.00L211.00 210.00Z" fill="#575B5F"/>
+<rect x="279.000" y="278.000" width="178.000" height="18.000" fill="#FFFFFF"/>
+<text x="289.205" y="292.000" font-size="15" fill="#575B5F" font-family="Helvetica,Arial,sans-serif" font-weight="400" font-kerning="none">RLS update of W and P</text>
+<rect x="590.000" y="143.000" width="6.000" height="6.000" fill="#30373D"/>
+<path d="M593.000 146.000L605.000 146.000" stroke="#30373D" stroke-width="2.1"/>
+<path d="M611.00 146.00L602.00 150.00L602.00 142.00Z" fill="#30373D"/>
+<rect x="615.000" y="136.000" width="8.000" height="20.000" fill="#667684"/>
+<rect x="625.000" y="136.000" width="8.000" height="20.000" fill="#D8DFE3"/>
+<rect x="635.000" y="136.000" width="8.000" height="20.000" fill="#394855"/>
+<rect x="645.000" y="136.000" width="8.000" height="20.000" fill="#AAB7C1"/>
+<rect x="655.000" y="136.000" width="8.000" height="20.000" fill="#667684"/>
+<rect x="665.000" y="136.000" width="8.000" height="20.000" fill="#394855"/>
+<rect x="675.000" y="136.000" width="8.000" height="20.000" fill="#D8DFE3"/>
+<rect x="685.000" y="136.000" width="8.000" height="20.000" fill="#AAB7C1"/>
+<text x="612.758" y="179.000" font-size="15" fill="#111111" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-kerning="none">MoE output</text>
+</svg>

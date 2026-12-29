@@ -1,0 +1,39 @@
+PlasticBypass for SSD-Offloaded Mixture-of-Experts Decoding
+Research manuscript and analysis artifact
+
+LICENSE-PAPER covers the original writing, figures and authored data
+organization. LICENSE covers the original verification, figure,
+build and metadata scripts. See CITATION.cff for attribution.
+
+The third-party resources below identify inputs and tools used in the study.
+This distribution does not include weights, upstream software packages,
+benchmark prompts, test suites or generated solutions. Identifiers and
+checksums are provenance, not a transfer of upstream rights.
+
+Models and storage formats
+* Qwen Team, Qwen3-Coder-30B-A3B-Instruct and
+  Qwen3-235B-A22B-Instruct-2507, Apache-2.0 model releases.
+  https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct
+  https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507
+* Unsloth, Qwen3-235B-A22B-Instruct-2507-GGUF, UD-Q2_K_XL.
+  Qwen model terms apply. Credit for the quantization goes to Unsloth.
+  https://huggingface.co/unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF
+* OpenAI, gpt-oss-120b, Apache-2.0 model release. Consult the model
+  card and gpt-oss usage policy when obtaining or running the model.
+  https://huggingface.co/openai/gpt-oss-120b
+* ggml and llama.cpp contributors, GGUF and K-quant formats, MIT.
+  https://github.com/ggml-org/ggml
+
+Evaluation resources
+* OpenAI, HumanEval and grade-school-math (GSM8K), MIT projects.
+  https://github.com/openai/human-eval
+  https://github.com/openai/grade-school-math
+  https://huggingface.co/datasets/openai/gsm8k
+* Jiawei Liu and the EvalPlus contributors, EvalPlus v0.3.1
+  (Apache-2.0 per the archived wheel) and HumanEval+ v0.1.10.
+  The added tests are external data. Consult their release terms separately.
+  https://github.com/evalplus/evalplus
+  https://github.com/evalplus/humanevalplus_release
+
+The archived input revisions and observed digests are in reproducibility/.
+Product names identify the tested configuration. No endorsement is implied.
